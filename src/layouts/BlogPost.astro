@@ -77,12 +77,12 @@ const giscusThemes = import.meta.env.PROD
 		<div class="post-main" data-pagefind-body>
 			<div id="blog-hero" class="post-header">
 				<div class="post-eyebrow">
-					Posts <span class="sep">·</span> {eyebrowDate}
+					文章 <span class="sep">·</span> {eyebrowDate}
 				</div>
 				{draft && <span class="draft-flag">(Draft)</span>}
 				<h1 class="post-title">{title}</h1>
 				<p class="byline">
-					{authorName && <>By {authorName}<span class="sep">·</span></>}{bylineDate}{readingTime && (
+					{authorName && <>{authorName}<span class="sep">·</span></>}{bylineDate}{readingTime && (
 						<>
 							<span class="sep">·</span>{readingTime}
 						</>
@@ -99,7 +99,7 @@ const giscusThemes = import.meta.env.PROD
 				)}
 				{updatedDate && (
 					<div class="post-updated">
-						Updated <time datetime={updatedDate.toISOString()}>
+						更新于 <time datetime={updatedDate.toISOString()}>
 							{formatBylineDate(updatedDate)}
 						</time>
 					</div>
@@ -136,13 +136,13 @@ const giscusThemes = import.meta.env.PROD
 				<nav class="post-pager" aria-label="More posts">
 					{olderPost && (
 						<a class="pager-link prev" data-astro-prefetch href={withBase(`/posts/${olderPost.id}/`)}>
-							<span class="pager-eyebrow">Older</span>
+							<span class="pager-eyebrow">更早</span>
 							<span class="pager-title">{olderPost.data.title}</span>
 						</a>
 					)}
 					{newerPost && (
 						<a class="pager-link next" data-astro-prefetch href={withBase(`/posts/${newerPost.id}/`)}>
-							<span class="pager-eyebrow">Newer</span>
+							<span class="pager-eyebrow">更新</span>
 							<span class="pager-title">{newerPost.data.title}</span>
 						</a>
 					)}

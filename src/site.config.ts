@@ -4,7 +4,7 @@ import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 export const siteConfig: SiteConfig = {
 	author: "真一格",
 	date: {
-		locale: "en-US",
+		locale: "zh-CN",
 		options: {
 			day: "numeric",
 			month: "short",
