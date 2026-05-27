@@ -20,20 +20,20 @@ interface Props {
 const { page } = Astro.props;
 
 const meta = {
-	description: "Read my collection of posts and the things that interest me",
-	title: "Posts",
+	description: "阅读我的所有文章",
+	title: "文章",
 };
 
 const paginationProps = {
 	...(page.url.prev && {
 		prevUrl: {
-			text: "← Previous",
+			text: "← 上一页",
 			url: page.url.prev,
 		},
 	}),
 	...(page.url.next && {
 		nextUrl: {
-			text: "Next →",
+			text: "下一页 →",
 			url: page.url.next,
 		},
 	}),
@@ -44,7 +44,7 @@ const totalCount = page.total;
 
 <PageLayout meta={meta}>
 	<section class="writing" aria-labelledby="writing-label">
-		<div class="section-label" id="writing-label">Writing · {totalCount} posts</div>
+		<div class="section-label" id="writing-label">文章 · 共 {totalCount} 篇</div>
 		<div class="timeline">
 			{
 				page.data.map((p, idx) => (

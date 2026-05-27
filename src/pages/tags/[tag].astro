@@ -1,0 +1,168 @@
+---
+import { getAllPosts, getPostSortDate, sortMDByDate } from "@/data/post";
+import PageLayout from "@/layouts/Base.astro";
+import { formatRailDate } from "@/utils/date";
+import { withBase } from "@/utils/path";
+import type { GetStaticPaths } from "astro";
+
+export const getStaticPaths = (async () => {
+	const allPosts = await getAllPosts();
+	const tagSet = new Set<string>();
+	for (const post of allPosts) {
+		for (const tag of post.data.tags ?? []) {
+			tagSet.add(tag);
+		}
+	}
+	return Array.from(tagSet).map((tag) => ({
+		params: { tag },
+		props: {
+			posts: sortMDByDate(allPosts.filter((p) => p.data.tags?.includes(tag))),
+			tag,
+		},
+	}));
+}) satisfies GetStaticPaths;
+
+const { posts, tag } = Astro.props;
+---
+
+<PageLayout meta={{ title: tag, description: `tag: ${tag}` }}>
+	<section class="tag-posts" aria-labelledby="tag-label">
+		<div class="section-label" id="tag-label">
+			<a href={withBase("/tags/")}>标签</a>
+			 · {tag}
+		</div>
+		<p class="intro">共 {posts.length} 篇</p>
+		<div class="timeline">
+			{
+				posts.map((p, idx) => (
+					<a
+						class="post"
+						data-astro-prefetch
+						href={withBase(`/posts/${p.id}/`)}
+						style={`--i: ${idx}`}
+					>
+						<div class="post-rail">
+							<time class="post-date" datetime={getPostSortDate(p).toISOString()}>
+								{formatRailDate(getPostSortDate(p))}
+							</time>
+							<span class="post-dot" aria-hidden="true" />
+						</div>
+						<div class="post-body">
+							<h2 class="post-title">{p.data.title}</h2>
+							<p class="post-preview">{p.data.description}</p>
+						</div>
+					</a>
+				))
+			}
+		</div>
+	</section>
+</PageLayout>
+
+<style>
+	.tag-posts {
+		margin-bottom: 88px;
+	}
+	.section-label {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		font-weight: 500;
+		letter-spacing: 0.14em;
+		text-transform: uppercase;
+		color: hsl(var(--theme-text) / 0.55);
+		margin-bottom: 8px;
+	}
+	.section-label a {
+		color: hsl(var(--theme-accent));
+		text-decoration: none;
+	}
+	.section-label a:hover {
+		text-decoration: underline;
+	}
+	.intro {
+		font-family: var(--font-serif);
+		font-size: 17px;
+		color: hsl(var(--theme-text-muted));
+		margin: 0 0 36px;
+		font-style: italic;
+	}
+	.timeline {
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		column-gap: 2rem;
+		row-gap: 0;
+	}
+	.post {
+		grid-column: 1 / -1;
+		display: grid;
+		grid-template-columns: 5.5rem 1fr;
+		column-gap: 2rem;
+		text-decoration: none;
+		color: inherit;
+		padding: 20px 0 0;
+		border-top: 1px solid var(--hairline);
+		transition: opacity 0.2s ease;
+	}
+	.post:hover {
+		opacity: 0.72;
+	}
+	.post-rail {
+		display: flex;
+		flex-direction: column;
+		align-items: flex-end;
+		ptags: 4px 0 0;
+		gap: 6px;
+	}
+	.post-date {
+		font-family: var(--font-mono);
+		font-size: 11.5px;
+		color: hsl(var(--theme-text-muted));
+		font-variant-numeric: tabular-nums;
+		font-feature-settings: "tnum";
+		white-space: nowrap;
+	}
+	.post-dot {
+		width: 5px;
+		height: 5px;
+		border-radius: 50%;
+		border: 1px solid hsl(var(--theme-text-muted));
+		flex-shrink: 0;
+		margin-top: 2px;
+	}
+	.post.featured .post-dot {
+		--rail-dot-size: 7px;
+		width: var(--rail-dot-size);
+		height: var(--rail-dot-size);
+	}
+	.post-body {
+		padding-bottom: 20px;
+	}
+	.post-title {
+		font-family: var(--font-serif);
+		font-size: 17.5px;
+		font-weight: 500;
+		letter-spacing: -0.01em;
+		line-height: 1.3;
+		color: hsl(var(--theme-text));
+		margin: 0 0 4px;
+	}
+	.post-preview {
+		font-family: var(--font-serif);
+		font-size: 15px;
+		color: hsl(var(--theme-text-muted));
+		margin: 0;
+		line-height: 1.5;
+	}
+	@media (max-width: 720px) {
+		.timeline {
+			grid-template-columns: 4rem 1fr;
+			column-gap: 1.2rem;
+		}
+		.post-rail {
+			grid-template-columns: 4rem;
+		}
+		.post {
+			grid-template-columns: 4rem 1fr;
+			column-gap: 1.2rem;
+		}
+	}
+</style>

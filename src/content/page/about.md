@@ -15,3 +15,5 @@ description: 关于这个博客。
 
 GitHub: https://github.com/zhenyige
 邮箱: i@1g6.top
+标签: /tags/
+所有标签: /tags/

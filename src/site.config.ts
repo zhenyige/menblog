@@ -12,7 +12,7 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 	description:
-		"一个普通人的学习记录和分享生活",
+		"这里是真一格men，一个普通人的学习记录和分享生活，这里没有算法推荐，没有热闹推送。只有一个人，在白底上写下黑字。偶尔设计，偶尔发呆，偶尔把孤独描述成一种明亮。",
 	lang: "en-US",
 	ogLocale: "en_US",
 	sortPostsByUpdatedDate: false,
@@ -59,6 +59,11 @@ export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/about/",
 		title: "关于",
+	},
+
+	{
+		path: "/tags/",
+		title: "标签",
 	},
 ];
 
