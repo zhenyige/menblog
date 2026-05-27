@@ -60,11 +60,6 @@ export const menuLinks: { path: string; title: string }[] = [
 		path: "/about/",
 		title: "关于",
 	},
-
-	{
-		path: "/tags/",
-		title: "标签",
-	},
 ];
 
 export const expressiveCodeOptions: AstroExpressiveCodeOptions = {
