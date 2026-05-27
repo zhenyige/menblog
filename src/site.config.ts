@@ -2,7 +2,7 @@ import type { SiteConfig } from "@/types";
 import type { AstroExpressiveCodeOptions } from "astro-expressive-code";
 
 export const siteConfig: SiteConfig = {
-	author: "Your Name",
+	author: "真一格",
 	date: {
 		locale: "en-US",
 		options: {
@@ -12,16 +12,16 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 	description:
-		"A minimal personal blog & writing space, built with Astro. Notes on whatever I happen to be thinking about — usually some mix of code, design, and the occasional half-formed idea. Replace this paragraph in src/site.config.ts to make the site your own.",
+		"一个普通人的学习记录和分享生活",
 	lang: "en-US",
 	ogLocale: "en_US",
 	sortPostsByUpdatedDate: false,
-	title: "Astro Sienna",
+	title: "Menblog",
 	hideThemeCredit: false,
 	profile: {
-		name: "John Doe",
-		email: "john@example.com",
-		github: "https://github.com/example",
+		name: "真一格",
+		email: "i@1g6.top",
+		github: "https://github.com/zhenyige",
 		linkedin: "https://www.linkedin.com/in/example/",
 		jobTitle: "Software Engineer",
 		employer: "Example Inc.",
@@ -46,19 +46,19 @@ export const siteConfig: SiteConfig = {
 export const menuLinks: { path: string; title: string }[] = [
 	{
 		path: "/",
-		title: "Home",
+		title: "首页",
 	},
 	{
 		path: "/posts/",
-		title: "Posts",
+		title: "文章",
 	},
 	{
 		path: "/showcase/",
-		title: "Showcase",
+		title: "展示",
 	},
 	{
 		path: "/about/",
-		title: "About",
+		title: "关于",
 	},
 ];
 

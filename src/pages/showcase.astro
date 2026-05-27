@@ -14,24 +14,24 @@ const siteUrl = (path: string) => new URL(path, Astro.site).toString();
 			{
 				"@type": "ListItem",
 				position: 1,
-				name: "Home",
+				name: "首页",
 				item: siteUrl("/"),
 			},
 			{
 				"@type": "ListItem",
 				position: 2,
-				name: "Showcase",
+				name: "展示",
 				item: siteUrl("/showcase"),
 			},
 		],
 	}}
 />
 
-<PageLayout meta={{ title: "Showcase" }}>
+<PageLayout meta={{ title: "展示" }}>
 	<section class="work" aria-labelledby="work-label">
-		<div class="section-label" id="work-label">Showcase</div>
+		<div class="section-label" id="work-label">展示</div>
 		<p class="intro">
-			A handful of projects I've built.
+			这是我的作品集，记录一些有意思的项目。
 		</p>
 		<ul class="work-list">
 			{

@@ -1,14 +1,17 @@
 ---
-title: About
-description: A short introduction. Replace this in src/content/page/about.md.
+title: 关于
+description: 关于这个博客。
 ---
 
-This is the About page. It's a markdown file at `src/content/page/about.md` — edit it freely. The shape is intentionally unstructured so you can write a paragraph, a list, a CV, or whatever fits.
+一个普通人的学习记录和分享生活。
 
-A few example bullets to get going:
+在这里，我会记录学习和成长过程中的心得体会，分享一些生活中的思考。
 
-- 👋 One-line intro — what you do, where, since when.
-- 🛠 The tools you reach for first.
-- 📝 What you tend to write about here.
+- 👋 一个热爱探索的学习者
+- 🛠 喜欢折腾各种技术工具
+- 📝 记录代码、设计和生活的点点滴滴
 
-Find me on [GitHub](https://github.com/example), [LinkedIn](https://www.linkedin.com/in/example/), or by [email](mailto:john@example.com).
+欢迎交流！
+
+GitHub: https://github.com/zhenyige
+邮箱: i@1g6.top
