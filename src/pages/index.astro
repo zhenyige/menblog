@@ -69,6 +69,8 @@ const siteUrl = (path: string) => absoluteUrl(path, Astro.site);
 				</>
 			)}
 			<a href={withBase("/rss.xml")}>RSS</a>
+			<span class="sep">·</span>
+			<a href={withBase("/label-printer.html")} rel="noreferrer" target="_blank">标签打印</a>
 		</div>
 	</section>
 
