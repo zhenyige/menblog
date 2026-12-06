@@ -37,14 +37,25 @@ const siteUrl = (path: string) => new URL(path, Astro.site).toString();
 			{
 				showcase.map((item) => (
 					<li>
-						<a href={item.href} rel="noreferrer" target="_blank">
-							<div class="head">
-								<span class="name">{item.name}</span>
-								<span class="stack">{item.stack}</span>
-								{item.badge && <span class="badge">{item.badge}</span>}
+						{item.href ? (
+							<a href={item.href} rel="noreferrer" target="_blank">
+								<div class="head">
+									<span class="name">{item.name}</span>
+									<span class="stack">{item.stack}</span>
+									{item.badge && <span class="badge">{item.badge}</span>}
+								</div>
+								<p>{item.desc}</p>
+							</a>
+						) : (
+							<div class="entry">
+								<div class="head">
+									<span class="name">{item.name}</span>
+									<span class="stack">{item.stack}</span>
+									{item.badge && <span class="badge">{item.badge}</span>}
+								</div>
+								<p>{item.desc}</p>
 							</div>
-							<p>{item.desc}</p>
-						</a>
+						)}
 					</li>
 				))
 			}
@@ -64,6 +75,9 @@ const siteUrl = (path: string) => new URL(path, Astro.site).toString();
 		margin: 0 0 36px;
 		max-width: 60ch;
 		text-wrap: pretty;
+	}
+	.work-list .entry {
+		display: block;
 	}
 
 	@media (max-width: 720px) {
