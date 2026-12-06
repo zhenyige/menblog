@@ -17,6 +17,6 @@ tags: ["工具", "效率"]
 
 打开浏览器就能用，不用装软件、不用记步骤。点击下面链接试试：
 
-**标签打印工具** → https://label-print-tool-30226.app.workbuddy.host/?sharecode=W43A5KY3Z5
+**标签打印工具** → https://blog.1g6.top/label-printer.html
 
 工具是给具体活儿用的，讲究的就是少折腾。以后有别的小地方能省事的，再往这里记。
